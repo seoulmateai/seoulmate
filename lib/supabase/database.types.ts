@@ -619,6 +619,13 @@ export type Database = {
           unlocked_stage: number
         }[]
       }
+      character_chat_counts: {
+        Args: never
+        Returns: {
+          character_id: string
+          chat_count: number
+        }[]
+      }
       charge_ruby_usage: {
         Args: {
           p_free_daily: number

@@ -78,6 +78,16 @@ export async function getCharacters(): Promise<Character[]> {
   return data.map(toCharacter);
 }
 
+/** 캐릭터별 채팅방 수 (= 대화를 시작한 사람 수). 1시간 캐시, 캐릭터 캐시와 별개 */
+export async function getChatCounts(): Promise<Map<string, number>> {
+  "use cache";
+  cacheLife("hours");
+
+  const { data, error } = await createAdminClient().rpc("character_chat_counts");
+  if (error) throw error;
+  return new Map(data.map((row) => [row.character_id, Number(row.chat_count)]));
+}
+
 /** 비활성 캐릭터도 반환 (기존 채팅방 표시용). 노출 여부는 호출하는 쪽에서 isActive로 판단 */
 export async function getCharacter(id: string): Promise<Character | null> {
   if (!isCharacterId(id)) return null;

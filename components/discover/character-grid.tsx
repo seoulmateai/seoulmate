@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
@@ -18,7 +18,11 @@ export type CharacterCard = {
   badge: CharacterBadge | null;
   avatar: CharacterAvatar;
   chatEnabled: boolean;
+  /** 채팅방 수 (= 대화를 시작한 사람 수). 0이면 뱃지 숨김 */
+  chatCount: number;
 };
+
+const compactNumber = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
 
 type Filter = "all" | CharacterBadge;
 
@@ -162,6 +166,15 @@ export function CharacterGrid({ characters }: { characters: CharacterCard[] }) {
                           )}
                         >
                           {character.badge === "popular" ? "HOT" : "NEW"}
+                        </span>
+                      )}
+                      {character.chatCount > 0 && (
+                        <span
+                          className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-bold tracking-wide text-white/90 backdrop-blur-sm"
+                          aria-label={`${character.chatCount.toLocaleString("en")} chats`}
+                        >
+                          <MessageCircle className="size-3" aria-hidden />
+                          {compactNumber.format(character.chatCount)}
                         </span>
                       )}
                       <div className="absolute inset-x-0 bottom-0 p-3 pb-12 md:p-4 md:pb-[4.5rem]">
