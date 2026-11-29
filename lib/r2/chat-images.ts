@@ -6,34 +6,16 @@ import {
   GetObjectCommand,
   ListObjectsV2Command,
   PutObjectCommand,
-  S3Client,
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+
+import { getR2Client as getClient } from "./client";
 
 // 채팅 이미지 전용 비공개 버킷 (캐릭터 이미지 공개 버킷과 분리)
 // 키: {userId}/{uuid}.webp
 
 /** 조회용 presigned URL 유효 시간 */
 export const IMAGE_URL_TTL_SECONDS = 60 * 60;
-
-let client: S3Client | null = null;
-function getClient() {
-  const accountId = process.env.R2_ACCOUNT_ID;
-  const accessKeyId = process.env.R2_ACCESS_KEY_ID;
-  const secretAccessKey = process.env.R2_SECRET_ACCESS_KEY;
-  if (!accountId || !accessKeyId || !secretAccessKey) {
-    throw new Error("R2_ACCOUNT_ID / R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY is not set");
-  }
-  client ??= new S3Client({
-    region: "auto",
-    endpoint: `https://${accountId}.r2.cloudflarestorage.com`,
-    credentials: { accessKeyId, secretAccessKey },
-    // R2는 SDK 기본 체크섬 헤더를 일부 지원하지 않음
-    requestChecksumCalculation: "WHEN_REQUIRED",
-    responseChecksumValidation: "WHEN_REQUIRED",
-  });
-  return client;
-}
 
 function bucket() {
   const name = process.env.R2_CHAT_IMAGES_BUCKET;

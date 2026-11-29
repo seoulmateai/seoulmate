@@ -4,6 +4,12 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    serverActions: {
+      // 관리자 캐릭터 폼의 아바타 업로드 (파일 4MB + 텍스트 필드). Vercel 함수 요청 한도도 4.5MB
+      bodySizeLimit: "4.5mb",
+    },
+  },
   images: {
     // 캐릭터 이미지 (Cloudflare R2 공개 버킷). 커스텀 도메인 연결 시 여기에 추가
     remotePatterns: [{ protocol: "https", hostname: "*.r2.dev", pathname: "/characters/**" }],

@@ -4,7 +4,7 @@ import { cacheLife, cacheTag } from "next/cache";
 
 import { createAdminClient } from "@/lib/supabase/admin";
 
-import type { Character, CharacterBadge, CharacterPersona } from "./types";
+import type { Character, CharacterPersona } from "./types";
 
 export type { Character, CharacterBadge, CharacterPersona } from "./types";
 
@@ -32,7 +32,7 @@ type PublicRow = {
   bio: string;
   intro: string;
   keywords: string[];
-  badge: string;
+  badge: string | null;
   avatar_path: string;
   blur_data_url: string | null;
   is_active: boolean;
@@ -48,14 +48,15 @@ function toCharacter(row: PublicRow): Character {
     bio: row.bio,
     intro: row.intro,
     keywords: row.keywords,
-    badge: row.badge as CharacterBadge,
+    badge: row.badge === "popular" || row.badge === "new" ? row.badge : null,
     avatar: { src: avatarUrl(row.avatar_path), blurDataURL: row.blur_data_url },
     isActive: row.is_active,
     chatEnabled: row.chat_enabled,
   };
 }
 
-function avatarUrl(path: string) {
+/** avatar_path(R2 오브젝트 키) → 공개 URL */
+export function avatarUrl(path: string) {
   const base = process.env.NEXT_PUBLIC_R2_PUBLIC_URL;
   if (!base) throw new Error("NEXT_PUBLIC_R2_PUBLIC_URL is not set");
   return `${base.replace(/\/$/, "")}/${path.replace(/^\//, "")}`;

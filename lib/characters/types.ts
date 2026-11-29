@@ -16,8 +16,8 @@ export type Character = {
   occupation: string;
   /** 카드에 표시할 한 줄 소개 */
   bio: string;
-  /** Discover 필터·카드 배지 */
-  badge: CharacterBadge;
+  /** Discover 필터·카드 배지. null = 배지 없음 */
+  badge: CharacterBadge | null;
   avatar: CharacterAvatar;
   intro: string;
   keywords: string[];

@@ -49,6 +49,7 @@ function TopNavView({ pathname }: { pathname: string | null }) {
               );
             })}
           </nav>
+          <AdminLink />
           <Link
             href="/#characters"
             className="btn-gradient inline-flex h-9 items-center gap-1 rounded-full px-3.5 text-xs font-bold transition-[filter] hover:brightness-110 sm:h-10 sm:px-4 sm:text-sm"
@@ -60,6 +61,20 @@ function TopNavView({ pathname }: { pathname: string | null }) {
         </div>
       </div>
     </header>
+  );
+}
+
+// 관리자에게만 보이는 관리자 페이지 링크
+function AdminLink() {
+  const { isAdmin } = useAuth();
+  if (!isAdmin) return null;
+  return (
+    <Link
+      href="/admin/characters"
+      className="inline-flex h-7 items-center rounded-full border border-white/15 px-2.5 text-[11px] font-bold tracking-wide text-muted-foreground uppercase transition-colors hover:border-coral/60 hover:text-coral"
+    >
+      Admin
+    </Link>
   );
 }
 

@@ -14,6 +14,8 @@ type AuthContextValue = {
   user: User | null | undefined;
   /** 로그인 모달 열기. next: 로그인 후 이동할 경로 */
   openLogin: (next?: string) => void;
+  /** profiles.role === 'ADMIN'. 관리자 링크 표시용일 뿐, 접근 제어는 서버(lib/auth/admin.ts)가 한다 */
+  isAdmin: boolean;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -44,8 +46,30 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => data.subscription.unsubscribe();
   }, []);
 
+  // 로그인한 사용자가 바뀔 때만 role 조회 (토큰 갱신 때마다 user 객체가 바뀌므로 id 기준)
+  const userId = user?.id ?? null;
+  const [adminUserId, setAdminUserId] = useState<string | null>(null);
+  useEffect(() => {
+    if (!userId) return;
+    let cancelled = false;
+    // RLS: 본인 profiles 행만 조회 가능
+    createClient()
+      .from("profiles")
+      .select("role")
+      .eq("id", userId)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (!cancelled) setAdminUserId(data?.role === "ADMIN" ? userId : null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
+  // 로그아웃·계정 전환 직후 이전 사용자의 결과가 남지 않게 id까지 비교
+  const isAdmin = userId !== null && adminUserId === userId;
+
   const openLogin = useCallback((next?: string) => setLoginNext(next ?? "/chats"), []);
-  const value = useMemo(() => ({ user, openLogin }), [user, openLogin]);
+  const value = useMemo(() => ({ user, openLogin, isAdmin }), [user, openLogin, isAdmin]);
 
   return (
     <AuthContext.Provider value={value}>

@@ -51,9 +51,11 @@ export default async function CharacterPage({ params }: PageProps<"/characters/[
 
         <div className="flex flex-col gap-6">
           <header>
-            <p className="mb-3 text-xs font-extrabold tracking-[2px] text-coral uppercase">
-              {character.badge === "popular" ? "Popular" : "New face"}
-            </p>
+            {character.badge && (
+              <p className="mb-3 text-xs font-extrabold tracking-[2px] text-coral uppercase">
+                {character.badge === "popular" ? "Popular" : "New face"}
+              </p>
+            )}
             <h1 className="mb-2 flex items-baseline gap-3 text-[clamp(32px,3.2vw,46px)] leading-[1.12] font-extrabold tracking-[-2px]">
               {character.name}
               <span className="text-lg font-medium tracking-normal text-muted-foreground">
