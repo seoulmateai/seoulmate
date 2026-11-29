@@ -80,6 +80,7 @@ async function ChatRoomLoader({ params }: Pick<PageProps<"/chats/[characterId]">
     bio: character.bio,
     keywords: character.keywords,
     avatar: character.avatar.src,
+    canStartNew: character.isActive && character.chatEnabled,
   };
   const cookieStore = await cookies();
   const guestTurnId = cookieStore.get(guestCookieName(character.id))?.value;

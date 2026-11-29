@@ -33,6 +33,8 @@ export type ChatCharacter = {
   age?: number;
   bio?: string;
   keywords?: string[];
+  /** 채팅방을 지운 뒤 새로 시작할 수 있는지 (노출 중 + 대화 가능). false면 삭제 확인 창에 경고 */
+  canStartNew?: boolean;
 };
 
 /**

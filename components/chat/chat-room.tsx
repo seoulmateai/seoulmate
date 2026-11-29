@@ -24,6 +24,7 @@ import { useAuth } from "@/components/auth/auth-provider";
 import { AffectionBar } from "./affection-bar";
 import { ChatProfile } from "./chat-profile";
 import { ChatInput } from "./chat-input";
+import { DeleteChatButton } from "./delete-chat-button";
 import { EpisodeDialog } from "./episode-dialog";
 import { LimitDialog } from "./limit-dialog";
 import { MessageList, type OutboxItem, type RevealState } from "./message-list";
@@ -468,6 +469,13 @@ export function ChatRoom({
           >
             <Info className="size-4" />
           </Link>
+          {!guest && roomId != null && (
+            <DeleteChatButton
+              characterId={character.id}
+              name={character.name}
+              canStartNew={character.canStartNew ?? true}
+            />
+          )}
         </div>
       </header>
 
