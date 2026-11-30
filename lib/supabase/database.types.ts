@@ -176,6 +176,84 @@ export type Database = {
           },
         ]
       }
+      feed_comments: {
+        Row: {
+          body: string
+          character_id: string
+          created_at: string
+          id: string
+          post_id: string
+          user_id: string
+        }
+        Insert: {
+          body: string
+          character_id: string
+          created_at?: string
+          id?: string
+          post_id: string
+          user_id?: string
+        }
+        Update: {
+          body?: string
+          character_id?: string
+          created_at?: string
+          id?: string
+          post_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "feed_comments_character_id_fkey"
+            columns: ["character_id"]
+            isOneToOne: false
+            referencedRelation: "characters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "feed_comments_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      feed_likes: {
+        Row: {
+          character_id: string
+          created_at: string
+          post_id: string
+          user_id: string
+        }
+        Insert: {
+          character_id: string
+          created_at?: string
+          post_id: string
+          user_id?: string
+        }
+        Update: {
+          character_id?: string
+          created_at?: string
+          post_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "feed_likes_character_id_fkey"
+            columns: ["character_id"]
+            isOneToOne: false
+            referencedRelation: "characters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "feed_likes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       guest_turns: {
         Row: {
           affection_delta: number | null
@@ -683,6 +761,28 @@ export type Database = {
           p_user_id: string
         }
         Returns: number
+      }
+      feed_post_stats: {
+        Args: { p_keys: Json }
+        Returns: {
+          character_id: string
+          comment_count: number
+          latest_body: string | null
+          latest_nickname: string | null
+          like_count: number
+          liked_by_me: boolean
+          post_id: string
+        }[]
+      }
+      list_feed_comments: {
+        Args: { p_character_id: string; p_limit?: number; p_post_id: string }
+        Returns: {
+          body: string
+          created_at: string
+          id: string
+          is_mine: boolean
+          nickname: string
+        }[]
       }
       get_ruby_wallet: {
         Args: { p_free_daily: number; p_user_id: string }

@@ -13,9 +13,9 @@ export type StripCharacter = {
 
 export function CharacterStrip({ characters }: { characters: StripCharacter[] }) {
   return (
-    <ul className="flex gap-4 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <ul className="flex gap-3 overflow-x-auto pb-1 max-md:-mx-5 max-md:px-5 md:gap-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {characters.map((character) => (
-        <li key={character.id} className="w-18 shrink-0">
+        <li key={character.id} className="w-16 shrink-0 md:w-18">
           <Link
             href={`/explore/${character.id}`}
             className="flex flex-col items-center gap-1.5"
@@ -27,7 +27,7 @@ export function CharacterStrip({ characters }: { characters: StripCharacter[] })
               )}
             >
               <span className="block rounded-full bg-background p-0.5">
-                <span className="relative block size-16 overflow-hidden rounded-full bg-muted">
+                <span className="relative block size-14 overflow-hidden rounded-full bg-muted md:size-16">
                   <Image
                     src={character.avatar.src}
                     alt=""
@@ -40,7 +40,7 @@ export function CharacterStrip({ characters }: { characters: StripCharacter[] })
                 </span>
               </span>
             </span>
-            <span className="w-full truncate text-center text-xs text-foreground">
+            <span className="w-full truncate text-center text-[11px] text-foreground md:text-xs">
               {character.name}
             </span>
           </Link>
