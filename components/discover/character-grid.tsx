@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 
 import type { CharacterAvatar, CharacterBadge } from "@/lib/characters/types";
+import { formatSocialCount } from "@/lib/social-proof";
 import { cn } from "@/lib/utils";
 
 export type CharacterCard = {
@@ -18,11 +19,9 @@ export type CharacterCard = {
   badge: CharacterBadge | null;
   avatar: CharacterAvatar;
   chatEnabled: boolean;
-  /** 채팅방 수 (= 대화를 시작한 사람 수). 0이면 뱃지 숨김 */
+  /** Visible chat count. Real rooms plus a display baseline. 999 and above show as 999+. */
   chatCount: number;
 };
-
-const compactNumber = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
 
 type Filter = "all" | CharacterBadge;
 
@@ -171,10 +170,10 @@ export function CharacterGrid({ characters }: { characters: CharacterCard[] }) {
                       {character.chatCount > 0 && (
                         <span
                           className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-bold tracking-wide text-white/90 backdrop-blur-sm"
-                          aria-label={`${character.chatCount.toLocaleString("en")} chats`}
+                          aria-label={`${formatSocialCount(character.chatCount)} chats`}
                         >
                           <MessageCircle className="size-3" aria-hidden />
-                          {compactNumber.format(character.chatCount)}
+                          {formatSocialCount(character.chatCount)}
                         </span>
                       )}
                       <div className="absolute inset-x-0 bottom-0 p-3 pb-12 md:p-4 md:pb-[4.5rem]">

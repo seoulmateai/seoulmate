@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { CharacterStrip } from "@/components/explore/character-strip";
 import { FeedPostCard } from "@/components/explore/feed-post";
 import { getCharacters, type Character } from "@/lib/characters";
-import { EMPTY_FEED_STAT, feedStatKey, loadFeedStats } from "@/lib/explore/engagement";
+import { feedStatFor, feedStatKey, loadFeedStats } from "@/lib/explore/engagement";
 import { postsForCharacter, shuffleItems } from "@/lib/explore/posts";
 
 export const metadata = { title: "Feed · seoulmate" };
@@ -123,7 +123,7 @@ async function RandomFeed({ characters }: { characters: Character[] }) {
         >
           <FeedPostCard
             post={post}
-            stat={stats.get(feedStatKey(character.id, post.id)) ?? EMPTY_FEED_STAT}
+            stat={feedStatFor(post.id, stats.get(feedStatKey(character.id, post.id)))}
             priority={index === 0}
             character={{
               id: character.id,

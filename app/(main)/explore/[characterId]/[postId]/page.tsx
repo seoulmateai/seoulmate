@@ -7,7 +7,7 @@ import { Suspense } from "react";
 import { MessageLink } from "@/components/explore/message-link";
 import { PostEngagement } from "@/components/explore/post-actions";
 import { getCharacter, getCharacters } from "@/lib/characters";
-import { EMPTY_FEED_STAT, feedStatKey, loadFeedComments, loadFeedStats } from "@/lib/explore/engagement";
+import { feedStatFor, feedStatKey, loadFeedComments, loadFeedStats } from "@/lib/explore/engagement";
 import { postForCharacter, postsForCharacter } from "@/lib/explore/posts";
 
 export async function generateStaticParams() {
@@ -63,7 +63,7 @@ async function ResolvedPost({
     loadFeedStats([{ characterId: character.id, postId: post.id }]),
     loadFeedComments(character.id, post.id),
   ]);
-  const stat = stats.get(feedStatKey(character.id, post.id)) ?? EMPTY_FEED_STAT;
+  const stat = feedStatFor(post.id, stats.get(feedStatKey(character.id, post.id)));
 
   return (
     <div className="page-container flex flex-col pt-3 pb-8 md:pt-10 md:pb-16">

@@ -3,6 +3,7 @@ import { HomeHero } from "@/components/home/hero-carousel";
 import { ClosingBanner, SceneRow, TonightStories } from "@/components/home/landing";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { getCharacters, getChatCounts } from "@/lib/characters";
+import { socialChatCount } from "@/lib/social-proof";
 
 export default async function HomePage() {
   const [characters, chatCounts] = await Promise.all([getCharacters(), getChatCounts()]);
@@ -16,7 +17,7 @@ export default async function HomePage() {
       badge,
       avatar,
       chatEnabled,
-      chatCount: chatCounts.get(id) ?? 0,
+      chatCount: socialChatCount(name, chatCounts.get(id) ?? 0),
     }),
   );
   return (

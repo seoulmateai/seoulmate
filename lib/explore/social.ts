@@ -1,3 +1,5 @@
+import { socialLikeCount } from "@/lib/social-proof";
+
 export type FeedComment = {
   id: string;
   nickname: string;
@@ -22,4 +24,9 @@ export const EMPTY_FEED_STAT: FeedPostStat = {
 
 export function feedStatKey(characterId: string, postId: string) {
   return `${characterId}:${postId}`;
+}
+
+/** Stat from the loader, or a display baseline when the row is missing. */
+export function feedStatFor(postId: string, stat?: FeedPostStat): FeedPostStat {
+  return stat ?? { ...EMPTY_FEED_STAT, likeCount: socialLikeCount(postId) };
 }

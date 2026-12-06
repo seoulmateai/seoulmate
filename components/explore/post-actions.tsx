@@ -7,12 +7,14 @@ import { useEffect, useRef, useState } from "react";
 
 import { addComment, deleteComment, likePost, listComments, toggleLike } from "@/app/(main)/explore/actions";
 import type { FeedComment, FeedPostStat } from "@/lib/explore/social";
+import { formatSocialCount } from "@/lib/social-proof";
 import { cn } from "@/lib/utils";
 
 import { CommentComposer, CommentList, CommentSheet } from "./comment-sheet";
 
 function likeLabel(count: number) {
-  return count === 1 ? "1 like" : `${count.toLocaleString("en-US")} likes`;
+  if (count >= 999) return "999+ likes";
+  return count === 1 ? "1 like" : `${formatSocialCount(count)} likes`;
 }
 
 function sendToGate(pathname: string, code: "auth" | "onboarding" | undefined, push: (href: string) => void) {

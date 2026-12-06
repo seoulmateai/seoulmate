@@ -2,10 +2,12 @@ import "server-only";
 
 import { createClient } from "@/lib/supabase/server";
 
+import { socialLikeCount } from "@/lib/social-proof";
+
 import { feedStatKey, type FeedComment, type FeedPostStat } from "./social";
 
 export type { FeedComment, FeedPostStat } from "./social";
-export { EMPTY_FEED_STAT, feedStatKey } from "./social";
+export { EMPTY_FEED_STAT, feedStatFor, feedStatKey } from "./social";
 
 type StatKey = { characterId: string; postId: string };
 
@@ -33,7 +35,7 @@ export async function loadFeedStats(keys: StatKey[]): Promise<Map<string, FeedPo
 
   for (const row of data) {
     map.set(feedStatKey(row.character_id, row.post_id), {
-      likeCount: Number(row.like_count),
+      likeCount: socialLikeCount(row.post_id, Number(row.like_count)),
       likedByMe: row.liked_by_me,
       commentCount: Number(row.comment_count),
       latestComment:
