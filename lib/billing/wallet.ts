@@ -76,6 +76,30 @@ export async function creditRubies(
   return data;
 }
 
+export type CouponResult =
+  | { status: "ok"; rubies: number; paidBalance: number }
+  | { status: "invalid" | "expired" | "already_used" };
+
+/** 쿠폰 사용. 유료 잔액에 지급되며 같은 쿠폰은 계정당 1회만 */
+export async function redeemCoupon(
+  admin: Admin,
+  { userId, code }: { userId: string; code: string },
+): Promise<CouponResult> {
+  const { data, error } = await admin
+    .rpc("redeem_coupon", { p_user_id: userId, p_code: code })
+    .single();
+  if (error) throw error;
+  switch (data.status) {
+    case "ok":
+      return { status: "ok", rubies: data.rubies, paidBalance: data.paid_balance };
+    case "expired":
+    case "already_used":
+      return { status: data.status };
+    default:
+      return { status: "invalid" };
+  }
+}
+
 /** 환불된 주문만큼 유료 루비 회수. 반환: 실제 회수한 루비, 이미 처리했으면 null */
 export async function refundRubies(
   admin: Admin,

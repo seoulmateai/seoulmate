@@ -176,6 +176,73 @@ export type Database = {
           },
         ]
       }
+      coupon_redemptions: {
+        Row: {
+          coupon_code: string
+          created_at: string
+          transaction_id: number | null
+          user_id: string
+        }
+        Insert: {
+          coupon_code: string
+          created_at?: string
+          transaction_id?: number | null
+          user_id: string
+        }
+        Update: {
+          coupon_code?: string
+          created_at?: string
+          transaction_id?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coupon_redemptions_coupon_code_fkey"
+            columns: ["coupon_code"]
+            isOneToOne: false
+            referencedRelation: "coupons"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "coupon_redemptions_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "ruby_transactions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coupon_redemptions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      coupons: {
+        Row: {
+          active: boolean
+          code: string
+          created_at: string
+          expires_at: string | null
+          rubies: number
+        }
+        Insert: {
+          active?: boolean
+          code: string
+          created_at?: string
+          expires_at?: string | null
+          rubies: number
+        }
+        Update: {
+          active?: boolean
+          code?: string
+          created_at?: string
+          expires_at?: string | null
+          rubies?: number
+        }
+        Relationships: []
+      }
       feed_comments: {
         Row: {
           body: string
@@ -790,6 +857,14 @@ export type Database = {
           free_balance: number
           paid_balance: number
           pending_points: number
+        }[]
+      }
+      redeem_coupon: {
+        Args: { p_code: string; p_user_id: string }
+        Returns: {
+          paid_balance: number
+          rubies: number
+          status: string
         }[]
       }
       refund_rubies: {

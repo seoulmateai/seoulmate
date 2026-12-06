@@ -5,6 +5,7 @@ import { cache, Suspense } from "react";
 
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { CouponForm } from "@/components/settings/coupon-form";
 import { DeleteAccountButton } from "@/components/settings/delete-account-button";
 import { NicknameEditor } from "@/components/settings/nickname-editor";
 import { EPISODE_COUNT } from "@/lib/affection/stages";
@@ -69,9 +70,11 @@ const getSettingsData = cache(async () => {
   const favorite = (favoriteRoom && mates.get(favoriteRoom.character_id)?.name) ?? "—";
 
   let freeLeft: number | null = null;
+  let rubyTotal: number | null = null; // 오늘 남은 무료 + 유료(구매·쿠폰)
   try {
     const wallet = await getWallet(createAdminClient(), user.id);
     freeLeft = wallet.free;
+    rubyTotal = wallet.free + wallet.paid;
   } catch (error) {
     console.error("[settings] wallet", error);
   }
@@ -79,7 +82,7 @@ const getSettingsData = cache(async () => {
   const rubyPercent =
     freeLeft != null && daily > 0 ? Math.min(100, Math.round((freeLeft / daily) * 100)) : null;
 
-  return { user, profile, seoulmates, unlocked, sceneTotal, favorite, freeLeft, rubyPercent };
+  return { user, profile, seoulmates, unlocked, sceneTotal, favorite, rubyTotal, rubyPercent };
 });
 
 export default function SettingsPage() {
@@ -159,7 +162,7 @@ export default function SettingsPage() {
 }
 
 async function ProfileSection() {
-  const { user, profile, unlocked, sceneTotal, favorite, freeLeft } = await getSettingsData();
+  const { user, profile, unlocked, sceneTotal, favorite, rubyTotal } = await getSettingsData();
 
   return (
     <>
@@ -190,7 +193,7 @@ async function ProfileSection() {
       <dl className="mb-4 grid grid-cols-3 gap-3">
         <Stat label="Scenes unlocked" value={`${unlocked} / ${sceneTotal}`} />
         <Stat label="Your favorite" value={favorite} />
-        <Stat label="Rubies today" value={freeLeft == null ? "—" : String(freeLeft)} />
+        <Stat label="Rubies" value={rubyTotal == null ? "—" : String(rubyTotal)} />
       </dl>
     </>
   );
@@ -270,6 +273,7 @@ async function PlanSection() {
       <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
         Rubies refill on the free plan. Paid plans are preview-only for now.
       </p>
+      <CouponForm />
     </section>
   );
 }
