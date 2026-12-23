@@ -5,12 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
 
-import {
-  parseMessageContent,
-  splitInlineEmphasis,
-  type ContentKind,
-  type ContentPart,
-} from "@/lib/chat/content";
+import { parseMessageContent, type ContentKind, type ContentPart } from "@/lib/chat/content";
 import { formatBubbleTime, formatDateDivider, sameDay, sameMinute } from "@/lib/chat/format";
 import { bubbleImageSize, type PreparedImage } from "@/lib/chat/image.client";
 import { chatImageUrl, type ChatCharacter, type ChatMessage, type MessageRole } from "@/lib/chat/types";
@@ -172,7 +167,7 @@ export function MessageList({
                   showProfile={startsGroup && !narration}
                   time={time}
                 >
-                  <RichText kind={item.kind} text={item.content} />
+                  {item.content}
                 </AssistantRow>
               ) : (
                 <UserRow
@@ -184,7 +179,7 @@ export function MessageList({
                   onResend={onResend}
                   onDiscard={onDiscard}
                 >
-                  {item.content && <RichText kind={item.kind} text={item.content} />}
+                  {item.content}
                 </UserRow>
               )}
             </li>
@@ -209,24 +204,6 @@ function DateDivider({ iso }: { iso: string }) {
         {formatDateDivider(iso)}
       </span>
     </li>
-  );
-}
-
-/** 묘사는 말풍선 없이 줄글, 대사 말풍선 안의 *강조*는 기울임 */
-function RichText({ kind, text }: { kind: ContentKind; text: string }) {
-  if (kind === "NARRATION") return <>{text}</>;
-  return (
-    <>
-      {splitInlineEmphasis(text).map((s, i) =>
-        s.emphasis ? (
-          <em key={i} className="opacity-80">
-            {s.text}
-          </em>
-        ) : (
-          <Fragment key={i}>{s.text}</Fragment>
-        ),
-      )}
-    </>
   );
 }
 
